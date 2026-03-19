@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Quest Log</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Фоновое изображение - ВСТАВЬТЕ СВОЙ ФОН ЗДЕСЬ -->
+    <div class="background-image"></div>
+    
+<div class="falling-petals"></div>
+    
+    <!-- Контейнер приложения -->
+    <div class="app-container">
+        <!-- Верхняя панель навигации -->
+        <nav class="top-navbar">
+            <div class="nav-left">
+                <button class="nav-btn active" data-page="calendar-page">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Calendar</span>
+                </button>
+                <button class="nav-btn" data-page="report-page">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Report</span>
+                </button>
+                <button class="nav-btn" data-page="archive-page">
+                    <i class="fas fa-archive"></i>
+                    <span>Archive</span>
+                </button>
+                <button class="nav-btn" data-page="settings-page">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+            </div>
+            
+            <div class="nav-right">
+                <button class="action-btn" id="new-week-top-btn">
+                    <i class="fas fa-plus"></i> New Week
+                </button>
+                <button class="action-btn primary" id="generate-report-top-btn">
+                    <i class="fas fa-file-export"></i> Generate Report
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Заголовок с эффектом Extruded -->
+        <header class="main-header">
+            <h1 class="extruded-title">WEEKLY QUEST LOG</h1>
+            <div class="header-info">
+                <div class="today-display">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="today-date">Today: 15.12.2025</span>
+                </div>
+                <div class="week-display" id="current-week-display">
+                    Week: 17.12 - 24.12.2025
+                </div>
+            </div>
+        </header>
+        
+        <!-- Основной контент -->
+        <main class="page-container">
+            <!-- Страница 1: Календарь -->
+            <div class="page active" id="calendar-page">
+                <div class="week-controls">
+                    <button class="week-nav-btn" id="prev-week-btn">
+                        <i class="fas fa-chevron-left"></i> Prev
+                    </button>
+                    <button class="week-nav-btn" id="next-week-btn">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <!-- 7 колонок дней недели -->
+                <div class="week-grid">
+                    <!-- Дни будут сгенерированы через JS -->
+                </div>
+                
+                <!-- Ежедневная цель -->
+                <div class="daily-quest">
+                    <h3 class="quest-title">TODAY'S MAIN QUEST</h3>
+                    <input type="text" class="quest-input" id="daily-quest" 
+                           placeholder="What's your main goal today?" 
+                           value="Complete important tasks first!">
+                </div>
+            </div>
+            
+            <!-- Страница 2: Отчёт -->
+            <div class="page" id="report-page">
+                <div class="report-header">
+                    <h2><i class="fas fa-chart-pie"></i> WEEKLY REPORT</h2>
+                    <div class="report-period" id="report-week-period">17.12 - 24.12.2025</div>
+                </div>
+                
+                <div class="report-content">
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number" id="total-quests">0</div>
+                            <div class="stat-label">TOTAL QUESTS</div>
+                        </div>
+                        <div class="stat-box completed">
+                            <div class="stat-number" id="completed-quests">0</div>
+                            <div class="stat-label">COMPLETED</div>
+                        </div>
+                        <div class="stat-box incomplete">
+                            <div class="stat-number" id="incomplete-quests">0</div>
+                            <div class="stat-label">INCOMPLETE</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>COMPLETION RATE</span>
+                            <span id="completion-rate">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="quests-list">
+                        <h3>QUESTS BREAKDOWN</h3>
+                        <div class="quests-container" id="report-quests-list">
+                            <!-- Квесты будут добавлены через JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Страница 3: Архив -->
+            <div class="page" id="archive-page">
+                <div class="archive-header">
+                    <h2><i class="fas fa-history"></i> QUEST ARCHIVE</h2>
+                    <div class="archive-controls">
+                        <div class="year-controls">
+                            <button class="year-btn" id="prev-year-btn">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="current-year" id="current-year">2025</span>
+                            <button class="year-btn" id="next-year-btn">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="search-box">
+                            <input type="date" id="search-start" class="date-input">
+                            <span>to</span>
+                            <input type="date" id="search-end" class="date-input">
+                            <button class="search-btn" id="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="archive-content" id="archive-content">
+                    <!-- Архив будет сгенерирован через JS -->
+                </div>
+            </div>
+            
+            <!-- Страница 4: Настройки -->
+            <div class="page" id="settings-page">
+                <div class="settings-header">
+                    <h2><i class="fas fa-sliders-h"></i> SETTINGS</h2>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3><i class="fas fa-tasks"></i> QUEST SETTINGS</h3>
+                        <div class="setting-item">
+                            <label for="quest-limit">DAILY QUEST LIMIT</label>
+                            <input type="number" id="quest-limit" class="setting-input" min="1" max="15" value="8">
+                        </div>
+                        <div class="setting-item">
+                            <label for="auto-week">AUTO WEEK COMPLETE</label>
+                            <select id="auto-week" class="setting-input">
+                                <option value="on">ON</option>
+                                <option value="off">OFF</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3><i class="fas fa-bell"></i> NOTIFICATIONS</h3>
+                        <div class="setting-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="daily-reminder" checked>
+                                <span class="toggle-slider"></span>
+                                <span>DAILY REMINDER</span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="week-end-alert" checked>
+                                <span class="toggle-slider"></span>
+                                <span>WEEK END ALERT</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3><i class="fas fa-paint-brush"></i> APPEARANCE</h3>
+                        <div class="setting-item">
+                            <label for="theme">THEME</label>
+                            <select id="theme" class="setting-input">
+                                <option value="pink">PIXEL PINK</option>
+                                <option value="purple">PIXEL PURPLE</option>
+                                <option value="blue">PIXEL BLUE</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="enable-petals" checked>
+                                <span class="toggle-slider"></span>
+                                <span>FALLING PETALS</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-actions">
+                    <button class="save-btn" id="save-settings">
+                        <i class="fas fa-save"></i> SAVE SETTINGS
+                    </button>
+                    <button class="reset-btn" id="reset-data">
+                        <i class="fas fa-trash"></i> RESET ALL DATA
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Страница 5: Просмотр недели из архива -->
+            <div class="page" id="week-view-page">
+                <div class="view-header">
+                    <button class="back-btn" id="back-to-archive">
+                        <i class="fas fa-arrow-left"></i> BACK
+                    </button>
+                    <h2 id="view-week-title">WEEK VIEW</h2>
+                </div>
+                <div class="view-content" id="week-view-content">
+                    <!-- Контент будет загружен через JS -->
+                </div>
+            </div>
+        </main>
+        
+        <!-- Футер с информацией -->
+        <footer class="main-footer">
+            <div class="footer-info">
+                <div class="productivity">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>PRODUCTIVITY: <span id="productivity-score">0%</span></span>
+                </div>
+                <div class="hint-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <span id="daily-hint">Start with most important quest!</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Модальное окно для добавления квеста -->
+    <div class="modal" id="quest-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-square"></i> ADD NEW QUEST</h3>
+                <button class="close-btn" id="close-quest-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="quest-title">QUEST TITLE</label>
+                    <input type="text" id="quest-title" class="pixel-input" placeholder="Enter quest title...">
+                </div>
+                <div class="input-group">
+                    <label for="quest-desc">DESCRIPTION (OPTIONAL)</label>
+                    <textarea id="quest-desc" class="pixel-input" placeholder="Quest details..."></textarea>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>PRIORITY</label>
+                        <div class="priority-select">
+                            <button class="priority-option" data-priority="low">LOW</button>
+                            <button class="priority-option active" data-priority="medium">MEDIUM</button>
+                            <button class="priority-option" data-priority="high">HIGH</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="quest-time">TIME ESTIMATE</label>
+                        <input type="text" id="quest-time" class="pixel-input" placeholder="e.g., 2 hours">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" id="cancel-quest">CANCEL</button>
+                <button class="modal-btn save" id="save-quest">
+                    <i class="fas fa-save"></i> SAVE QUEST
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Уведомление о завершении недели -->
+    <div class="notification" id="week-end-notification">
+        <div class="notification-backdrop"></div>
+        <div class="notification-window">
+            <div class="notification-icon">
+                <i class="fas fa-flag-checkered"></i>
+            </div>
+            <h3>WEEK ENDED!</h3>
+            <p>Your quests are logged. Start a NEW WEEK?</p>
+            <div class="notification-buttons">
+                <button class="notif-btn view" id="view-report-notif">
+                    VIEW REPORT
+                </button>
+                <button class="notif-btn new" id="new-week-notif">
+                    NEW WEEK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
